@@ -206,6 +206,8 @@ h1,h2{padding-block:.06em .18em;margin-block:-.06em -.18em}
   .dock .where{min-width:6.5rem}
 }
 @media (max-width:420px){.brand{display:none}.seg{margin-inline:auto}}
+/* on touch the browser's own momentum scroll is the station flow: snapping yanks the page mid-swipe */
+@media (max-width:860px),(pointer:coarse){html{scroll-snap-type:none}.st{scroll-snap-align:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.yes.pulse{animation:none}.shake{animation:none}}
 </style>
 </head>
@@ -406,7 +408,7 @@ document.querySelectorAll('.st h2').forEach(h => { const ws = h.textContent.trim
 /* ---------- the stage ---------- */
 const cv = $('stage'), c = cv.getContext('2d');
 let W = 0, H = 0, NARROW = false;
-function size() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; NARROW = W <= 860;
+function size() { const d = Math.min(devicePixelRatio || 1, TOUCH ? 1.5 : 2); W = innerWidth; H = cv.clientHeight || innerHeight; NARROW = W <= 860;
   for (const k of [cv, fxc]) { k.width = W * d; k.height = H * d; k.getContext('2d').setTransform(d, 0, 0, d, 0, 0); } measure(); }
 /* each station is a shot: rain, melt, her, window, mats, cloud, mood (-1 sad … 1 happy) */
 const SHOT = [
